@@ -1,6 +1,6 @@
 name: "NiimBlue"
 description: "NIIMBOT printers webui Design and print labels right from your browser."
-version: "1.0.0"
+version: "2026.10.1"
 slug: "niimblue"
 init: false
 ingress: true

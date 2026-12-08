@@ -4,7 +4,7 @@
 
 This repository contains the following apps
 
-#### [Niimblue](./niimblue)
+#### [Niimblue 2026.10.1](./niimblue)
 
 ### NIIMBOT printers webui
 
