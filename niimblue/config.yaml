@@ -1,0 +1,16 @@
+name: "NiimBlue"
+description: "Веб-клиент для печати этикеток на принтерах NIIMBOT"
+version: "1.0.0"
+slug: "niimblue"
+init: false
+ingress: true
+ingress_port: 80
+panel_icon: "mdi:printer"
+panel_title: "NiimBlue"
+ports:
+  80/tcp: 8099
+ports_description:
+  80/tcp: "Прямой веб-интерфейс (опционально)"
+arch:
+  - aarch64
+  - amd64 
