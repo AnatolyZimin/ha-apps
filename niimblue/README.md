@@ -1,27 +1,13 @@
-<div align="center">
+# Home Assistant App: NIIMBLUE
 
-[![logo](about/logo.svg)](https://niim.blue)
+NIIMBOT printers webui
+Design and print labels right from your browser.
 
-# NIIMBOT printers webui
+![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
-![ux](about/ux.png)
+## About
 
-Design and print labels right from your browser
-
-[FAQ](https://github.com/MultiMote/niimblue/wiki/Frequently-asked-questions) | [Discord](https://discord.gg/jXPAfZVd8a) | [Telegram](https://t.me/niimblue) |  [NIIMBOT Community Wiki](https://printers.niim.blue)
-
-[NiimBlueLib](https://github.com/MultiMote/niimbluelib) is used for communication
-
-Deployments:
-
-[niim.blue](https://niim.blue) ![de](https://github.com/user-attachments/assets/07e72fdf-dd32-47a6-9071-43e77e9be7fa) main | [dev.niim.blue](https://dev.niim.blue) ![de](https://github.com/user-attachments/assets/07e72fdf-dd32-47a6-9071-43e77e9be7fa) dev | [2.niim.blue](https://2.niim.blue) ![ru](https://github.com/user-attachments/assets/b85647b0-4fb3-4b39-9da0-c31ec171067c) main
-
-Give thanks:
-
-[Boosty](https://boosty.to/multimote) | [Lava](https://app.lava.top/mithriss_art?tabId=donate) (less fees)
-
-
-</div>
+HTTPS is required for non-localhost deployments.
 
 ## Features
 
@@ -29,28 +15,6 @@ Give thanks:
 * Support for both Bluetooth and USB connections.
 * Rich label editor. Label saving, import/export.
 * Print preview. You can see how your label will look like after post-processing. Several post-processing algorithms are available.
-* [Standalone apps](https://github.com/MultiMote/niimblue/releases):
-    - Android (Capacitor based)
-    - Windows (Tauri based, uses Edge backed)
-* Most complete implementation of [NIIMBOT protocol](https://printers.niim.blue/interfacing/proto/).
-
-You can see more complete list of implemented and planned features [on the Wiki](https://github.com/MultiMote/niimblue/wiki#features).
-
-Demonstration video:
-
-[![demo video](https://img.youtube.com/vi/u8QX-5e3W_A/mqdefault.jpg)](https://www.youtube.com/watch?v=u8QX-5e3W_A)
-
-## Supported printers
-
-There is no exact list of supported models in this project. This project aims to support the maximum number of models.
-
-You can check [a list of tested models here](https://github.com/MultiMote/niimbluelib/issues/1). If you own other model, please write a comment.
-
-If your (new) printer model does not print, please make a [packet dump](https://github.com/MultiMote/niimblue/wiki/Making-packet-capture) of print with official application.
-
-> [!NOTE]
-> If you have printing problems, try different print task versions in print preview dialog. Make if default by pressing "Lock" button.
-
 
 ## Supported browsers
 
@@ -106,67 +70,7 @@ In real life:
 </details>
 
 
-## Development
+[mosquitto]: https://mosquitto.org
+[aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+[amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
-### Launching development server
-
-Skip steps you have done.
-
-1. Install [git](https://git-scm.com)
-
-2. Install [nodejs](https://nodejs.org)
-
-3. Clone repository
-
-    ```bash
-    git clone https://github.com/MultiMote/niimblue.git
-    ```
-
-4. Install dependencies
-
-    ```bash
-    npm i
-    ```
-
-5. Run dev server
-
-    Check code and run:
-
-    ```bash
-    npm run dev-check
-    ```
-
-    Or just run:
-
-    ```bash
-    npm run dev
-    ```
-
-### Deployment
-
-Here are some options. HTTPS is required for non-localhost deployments.
-
-#### Serving static files
-
-To get static files run `npm run build` (result builds to `dist`) or download `niimblue-dist.zip` from [Releases](https://github.com/MultiMote/niimblue/releases).
-
-#### Using Docker Image
-
-Follow the instructions in the [wiki](https://github.com/MultiMote/niimblue/wiki/Running-own-instance-with-Docker).
-
-### IDE setup
-
-Project uses path aliases.
-
-VSCode (settings.json):
-
-```json
-{
-  "typescript.preferences.importModuleSpecifier": "non-relative",
-  "javascript.preferences.importModuleSpecifier": "non-relative"
-}
-```
-
-## Translations (click to contribute)
-
-[![translation](https://weblate.mmote.ru/widget/niimblue/web/multi-auto.svg)](https://weblate.mmote.ru/engage/niimblue/)
