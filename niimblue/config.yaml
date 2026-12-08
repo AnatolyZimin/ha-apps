@@ -1,5 +1,5 @@
 name: "NiimBlue"
-description: "Веб-клиент для печати этикеток на принтерах NIIMBOT"
+description: "NIIMBOT printers webui Design and print labels right from your browser."
 version: "1.0.0"
 slug: "niimblue"
 init: false
@@ -10,7 +10,7 @@ panel_title: "NiimBlue"
 ports:
   80/tcp: 8099
 ports_description:
-  80/tcp: "Прямой веб-интерфейс (опционально)"
+  80/tcp: "Direct web interface"
 arch:
   - aarch64
   - amd64 
