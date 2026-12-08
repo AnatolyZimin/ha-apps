@@ -15,5 +15,6 @@ This repository contains the following apps
 * Print preview. You can see how your label will look like after post-processing. Several post-processing algorithms are available.
 
 ![Supports aarch64 Architecture][aarch64-shield]
+
 ![Supports amd64 Architecture][amd64-shield]
 
