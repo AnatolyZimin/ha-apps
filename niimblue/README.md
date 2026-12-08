@@ -29,48 +29,7 @@ In some systems you need to enable Chrome `Web Bluetooth` or `Experimental Web P
 Safari: while, this browser has no native `Web Bluetooth`, there is [beacio extension](https://beacio.com/) that enables Web Bluetooth under Safari.
 Setup details available [here](https://beacio.com/setup).
 
-## Images
 
-Images may be outdated.
-
-![ui](about/ui.png)
-
-<details>
-<summary>⬇ More images ⬇</summary>
-
-Label properties:
-
-![labels](about/labels.png)
-
-Save/load menu:
-
-![save_load](about/save_load.png)
-
-Print preview dialog:
-
-![print_preview](about/print_preview.png)
-
-Post-processing:
-
-![dither](about/dither.png)
-
-Templating:
-
-![templating](about/templating.png)
-
-Dynamic data:
-
-![batch](about/batch.png)
-
-In real life:
-
-![printed_b1](about/printed_b1.jpg)
-
-![printed_d110](about/printed_d110.jpg)
-</details>
-
-
-[mosquitto]: https://mosquitto.org
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
