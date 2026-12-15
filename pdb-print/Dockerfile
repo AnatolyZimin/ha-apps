@@ -2,7 +2,7 @@
 # distroless static: CA certificates for HTTPS to Part-DB, non-root user, no shell.
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 ARG TARGETPLATFORM
-COPY bin/pdb-print /usr/bin/pdb-print
+COPY ./bin/pdb-print /usr/bin/pdb-print
 # config dir owned by nonroot (65532): a volume mounted here starts out writable
 COPY --chown=65532:65532 packaging/docker/config-dir.keep /home/nonroot/.config/pdb-print/.keep
 ENTRYPOINT ["/usr/bin/pdb-print"]
