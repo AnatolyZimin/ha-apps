@@ -1,7 +1,7 @@
 ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:latest
 
-# Этап 1: Компиляция Go-бинарника из исходников репозитория
-FROM golang:1.23-alpine AS builder
+# Этап 1: Компиляция Go-бинарника (используем актуальную версию Go >= 1.27.5)
+FROM golang:1.27-alpine AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
