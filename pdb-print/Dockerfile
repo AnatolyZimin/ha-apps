@@ -1,12 +1,19 @@
-# Built by GoReleaser from prebuilt binaries (see .goreleaser.yaml, dockers_v2).
-# distroless static: CA certificates for HTTPS to Part-DB, non-root user, no shell.
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
-ARG TARGETPLATFORM
-COPY ./bin/pdb-print /usr/bin/pdb-print
-# config dir owned by nonroot (65532): a volume mounted here starts out writable
-COPY --chown=65532:65532 packaging/docker/config-dir.keep /home/nonroot/.config/pdb-print/.keep
-ENTRYPOINT ["/usr/bin/pdb-print"]
-# Run with --network host: the web UI binds loopback, and network printer discovery needs the
-# host's network. Until Part-DB is connected, the setup wizard is open to the LAN for a while;
-# the code is in `docker logs`, and `docker exec <name> pdb-print pair` opens it again.
-CMD ["serve", "--setup-window"]
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:latest
+
+# Этап 1: Компиляция Go-бинарника из исходников репозитория
+FROM golang:1.23-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /pdb-print ./cmd/pdb-print
+
+# Этап 2: Финальный образ на базе Home Assistant
+FROM ${BUILD_FROM}
+RUN apk add --no-cache poppler-utils ca-certificates
+
+COPY --from=builder /pdb-print /usr/bin/pdb-print
+COPY run.sh /run.sh
+RUN chmod a+x /run.sh
+
+CMD [ "/run.sh" ]
