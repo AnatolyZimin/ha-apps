@@ -1,0 +1,16 @@
+name: "PartDB-Print"
+description: "NIIMBOT printers webui Design and print labels right from your browser."
+version: "0.5.0"
+slug: "pdb-print"
+init: false
+ingress: true
+ingress_port: 8003
+panel_icon: "mdi:printer"
+panel_title: "NiimBlue"
+ports:
+  8003/tcp: 8631
+ports_description:
+  8003/tcp: "Direct web interface"
+arch:
+  - aarch64
+  - amd64 
